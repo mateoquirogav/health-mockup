@@ -22,9 +22,10 @@ section{padding:64px 0}
 /* barra + header */
 .bar{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--b);color:#fff;text-align:center;font:600 12px Montserrat,sans-serif;letter-spacing:.08em;padding:9px 12px}
 header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--l)}
-.hd{display:flex;align-items:center;gap:24px;height:72px}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;height:72px}
+.izq{display:flex}.acc{justify-content:flex-end}
 .logo img{height:40px;width:auto}
-.nav{display:flex;gap:22px;flex:1;justify-content:center;font:600 12px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.nav{display:flex;gap:26px;justify-content:center;padding-bottom:12px;font:600 12px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .nav a{padding:6px 0;border-bottom:2px solid transparent}.nav a:hover{border-color:var(--b)}
 .acc{display:flex;align-items:center;gap:14px}
 .bus{display:flex;align-items:center;gap:8px;border:1px solid var(--l);border-radius:999px;padding:0 14px;height:40px;width:220px;color:var(--g)}
@@ -41,7 +42,7 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .hero{position:relative;overflow:hidden;background:#111}
 .sl{display:flex;transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .s{min-width:100%;position:relative}
-.s img{width:100%;height:clamp(380px,44vw,640px);object-fit:cover}
+.s img,.s video{width:100%;height:clamp(380px,44vw,640px);object-fit:cover}
 .s .tx{position:absolute;left:max(24px,calc(50% - 576px));top:50%;transform:translateY(-50%);color:#fff;max-width:440px}
 .s .tx h2{font:700 clamp(32px,4vw,52px)/1.05 Montserrat,sans-serif;letter-spacing:0;text-transform:none;margin-bottom:12px}
 .s .tx p{font-size:17px;margin-bottom:22px;opacity:.92}
@@ -70,10 +71,12 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .reel video{width:100%;height:100%;object-fit:cover}
 .play{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:12px;color:var(--n)}
 /* categorias */
-.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:900px;margin:0 auto}
 .cat{position:relative;display:block}
-.ci{display:block;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:#F3F1F1}
-.ci img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ci{display:block;aspect-ratio:1/1;background:#fff}
+.ci img{width:100%;height:100%;object-fit:contain;transition:transform .5s;mix-blend-mode:multiply}
+.cn{display:block;text-align:center;margin-top:10px;font:700 13px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.sc-cats{padding:40px 0 32px}
 .cat:hover img{transform:scale(1.04)}
 .pill{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#fff;border-radius:999px;padding:8px 16px;font:700 12px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 /* colores */
@@ -93,9 +96,9 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .sw{display:flex;gap:6px;margin:6px 0 2px;min-height:16px}
 .sw i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
 .lista{font-size:12px;color:var(--g);margin:6px 0 8px}
-.tr{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--vf);border-radius:8px;padding:8px 10px}
-.tr span{font-size:12px;line-height:1.2;color:var(--v)}.tr span b{display:block;font:700 12px Montserrat,sans-serif;letter-spacing:.04em}
-.tr strong{font:700 18px Montserrat,sans-serif;color:var(--v);white-space:nowrap}
+.tr{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--vf);border-radius:6px;padding:5px 9px}
+.tr span{font-size:12px;line-height:1.1;color:var(--v)}.tr span b{display:block;font:700 12px Montserrat,sans-serif;letter-spacing:.02em}
+.tr strong{font:700 17px Montserrat,sans-serif;color:var(--v);white-space:nowrap}
 .cuo{font-size:12px;color:var(--g);margin:6px 0 12px}
 .ver{margin-top:auto;height:44px;display:grid;place-items:center;border:1px solid var(--n);border-radius:999px;font:700 12px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;transition:.2s}
 .ver:hover{background:var(--n);color:#fff}
@@ -167,7 +170,7 @@ footer li{list-style:none;margin-bottom:8px}
  .menu-cel{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-top:1px solid var(--l);scrollbar-width:none}
  .menu-cel::-webkit-scrollbar{display:none}
  .menu-cel a{flex:none;border:1px solid var(--l);border-radius:999px;padding:12px 14px;font:600 12px Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
- .s img{height:auto;aspect-ratio:4/5}
+ .s img,.s video{height:auto;aspect-ratio:4/5}
  .s .tx{left:16px;right:16px;top:auto;bottom:56px;transform:none}
  .s.osc:after{background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 55%)}
  .flecha{display:none}
@@ -175,12 +178,13 @@ footer li{list-style:none;margin-bottom:8px}
  .bi{flex:none}
  .rail{padding:0 16px 8px}.reel{flex-basis:42%}
  .cats{display:flex;overflow-x:auto;gap:10px;margin:0 -16px;padding:0 16px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
- .cat{flex:0 0 40%}
+ .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0}
+ .cn{font-size:12px}
  .cols{gap:16px 10px}.col{width:60px}.col i{width:44px;height:44px}
  .grid{grid-template-columns:repeat(2,1fr);gap:22px 12px}
  .info h3{font-size:12px}
- .tr{flex-direction:column;align-items:flex-start;gap:2px;padding:8px}
- .tr strong{font-size:16px}
+ .tr{flex-direction:column;align-items:flex-start;gap:0;padding:5px 8px}.tr span b{display:none}
+ .tr strong{font-size:15px;line-height:1.2}
  .ver{height:44px}
  .car .card{flex-basis:46%}
  .promo img{aspect-ratio:4/5}
@@ -194,20 +198,18 @@ footer li{list-style:none;margin-bottom:8px}
 </style></head><body>
 <div class="bar">25% OFF <span class="lg">PAGANDO CON </span>TRANSFERENCIA · 3 CUOTAS<span class="sm"> SIN INTERÉS</span></div>
 <header><div class="w hd">
-<button class="ic ham" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<a class="logo" href="#" aria-label="Health"><img src="img/logo.webp" alt="Health" width="118" height="40"></a>
-<nav class="nav"><a href="#" data-demo>Inicio</a><a href="#" data-demo>Tops</a><a href="#" data-demo>Outfits | Sets</a><a href="#" data-demo>Short</a><a href="#" data-demo>Calzas</a><a href="#" data-demo>New In</a><a href="#" data-demo>Temporada invierno</a></nav>
+<div class="izq"><button class="ic ham" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+<a class="logo" href="#" aria-label="Health"><img src="img/logo.webp" alt="Health" width="130" height="44"></a>
 <div class="acc"><label class="bus"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="Buscar" aria-label="Buscar"></label>
 <button class="ic lupa" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
-<a class="ic" href="#" data-demo aria-label="Mi cuenta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></a>
-<a class="ic" href="#" data-demo aria-label="Carrito"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt">0</span></a></div>
-</div><nav class="menu-cel"><a href="#" data-demo>Inicio</a><a href="#" data-demo>Tops</a><a href="#" data-demo>Outfits | Sets</a><a href="#" data-demo>Short</a><a href="#" data-demo>Calzas</a><a href="#" data-demo>New In</a><a href="#" data-demo>Temporada invierno</a></nav></header>
+<a class="ic" href="#" data-demo aria-label="Carrito"><svg viewBox="0 0 24 24"><path d="M2 3h3l2.6 11.2a1.5 1.5 0 0 0 1.5 1.1h8.6a1.5 1.5 0 0 0 1.4-1l2.4-7.3H6.2"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/></svg><span class="cnt">0</span></a></div>
+</div><nav class="w nav"><a href="#" data-demo>Inicio</a><a href="#" data-demo>Tops</a><a href="#" data-demo>Outfits | Sets</a><a href="#" data-demo>Short</a><a href="#" data-demo>Calzas</a><a href="#" data-demo>New In</a><a href="#" data-demo>Temporada invierno</a></nav><nav class="menu-cel"><a href="#" data-demo>Inicio</a><a href="#" data-demo>Tops</a><a href="#" data-demo>Outfits | Sets</a><a href="#" data-demo>Short</a><a href="#" data-demo>Calzas</a><a href="#" data-demo>New In</a><a href="#" data-demo>Temporada invierno</a></nav></header>
 <div class="cinta" aria-hidden="true"><div>ENVÍO GRATIS DESDE $150.000 · 25% OFF CON TRANSFERENCIA · 3 CUOTAS SIN INTERÉS · CAMBIOS DENTRO DE LOS 10 DÍAS · RETIRO GRATIS EN FLORES, CABA · ENVÍO GRATIS DESDE $150.000 · 25% OFF CON TRANSFERENCIA · 3 CUOTAS SIN INTERÉS · CAMBIOS DENTRO DE LOS 10 DÍAS · RETIRO GRATIS EN FLORES, CABA</div></div>
 
 <!-- 1 PORTADA -->
 <div class="hero"><div class="sl" id="sl">
 <div class="s"><picture><source media="(max-width:767px)" srcset="img/s1c.webp"><img src="img/s1.webp" alt="Felices fiestas: hasta 30% de descuento"></picture></div>
-<div class="s osc"><picture><source media="(max-width:767px)" srcset="img/u1c.webp"><img src="img/u1.webp" alt="" loading="lazy"></picture>
+<div class="s osc"><video class="hv" muted loop playsinline preload="none" poster="vid/hero.jpg" data-pc="vid/hero.mp4" data-cel="vid/n5.mp4" data-pcp="vid/hero.jpg" data-celp="vid/n5.jpg"></video>
 <div class="tx"><h2>Lo nuevo ya llegó</h2><p>Sets Impulse en Cherry y Purple dark.</p><a class="btn bl" href="#nuevo">Ver lo nuevo →</a></div></div>
 <div class="s osc"><picture><source media="(max-width:767px)" srcset="img/u2c.webp"><img src="img/u2.webp" alt="" loading="lazy"></picture>
 <div class="tx"><h2>Temporada invierno</h2><p>Llevate lo último para entrenar abrigada.</p><a class="btn bl" href="#" data-demo>Ver colección →</a></div></div>
@@ -218,44 +220,54 @@ footer li{list-style:none;margin-bottom:8px}
 <!-- 2 BENEFICIOS -->
 <div class="ben"><div class="w"><div class="bi"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/></svg><span><b>Envío gratis</b><small>En compras desde $150.000</small></span></div><div class="bi"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18"/></svg><span><b>3 cuotas sin interés</b><small>Con todas las tarjetas</small></span></div><div class="bi"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg><span><b>25% OFF</b><small>Pagando con transferencia</small></span></div><div class="bi"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg><span><b>Cambios</b><small>Dentro de los 10 días</small></span></div></div></div>
 
-<!-- 3 HEALTH EN MOVIMIENTO -->
-<section class="mov"><div class="w tit"><h2>Health en movimiento</h2><a class="vt" href="#" data-demo>@healthchr_fittnes →</a></div>
-<div class="rail" id="rail"><button class="reel" data-v="vid/pq1.mp4" aria-label="Ver video"><video src="vid/pq1.mp4" poster="vid/pq1.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button><button class="reel" data-v="vid/m5.mp4" aria-label="Ver video"><video src="vid/m5.mp4" poster="vid/m5.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button><button class="reel" data-v="vid/pq2.mp4" aria-label="Ver video"><video src="vid/pq2.mp4" poster="vid/pq2.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button><button class="reel" data-v="vid/m4.mp4" aria-label="Ver video"><video src="vid/m4.mp4" poster="vid/m4.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button><button class="reel" data-v="vid/pq3.mp4" aria-label="Ver video"><video src="vid/pq3.mp4" poster="vid/pq3.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button><button class="reel" data-v="vid/pq1.mp4" aria-label="Ver video"><video src="vid/pq1.mp4" poster="vid/pq1.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button><button class="reel" data-v="vid/m5.mp4" aria-label="Ver video"><video src="vid/m5.mp4" poster="vid/m5.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button><button class="reel" data-v="vid/pq2.mp4" aria-label="Ver video"><video src="vid/pq2.mp4" poster="vid/pq2.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button><button class="reel" data-v="vid/m4.mp4" aria-label="Ver video"><video src="vid/m4.mp4" poster="vid/m4.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button><button class="reel" data-v="vid/pq3.mp4" aria-label="Ver video"><video src="vid/pq3.mp4" poster="vid/pq3.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button></div></section>
+<!-- 3 CATEGORÍAS (arriba, como su web: prenda recortada sin recuadro) -->
+<section class="sc-cats"><div class="w"><div class="tit c"><h2>Comprá por categoría</h2></div>
+<div class="cats"><a class="cat" href="#" data-demo><span class="ci"><img src="img/c1.webp" alt="" loading="lazy"></span><span class="cn">Tops</span></a><a class="cat" href="#" data-demo><span class="ci"><img src="img/c2.webp" alt="" loading="lazy"></span><span class="cn">Shorts</span></a><a class="cat" href="#" data-demo><span class="ci"><img src="img/c3.webp" alt="" loading="lazy"></span><span class="cn">Calzas</span></a></div></div></section>
 
-<!-- 4 CATEGORÍAS -->
-<section style="padding-top:8px"><div class="w"><div class="tit"><h2>Categorías</h2><a class="vt" href="#" data-demo>Ver todo →</a></div>
-<div class="cats"><a class="cat" href="#" data-demo><span class="ci"><img src="img/c1.webp" alt="" loading="lazy"></span><span class="pill">Tops</span></a><a class="cat" href="#" data-demo><span class="ci"><img src="img/c2.webp" alt="" loading="lazy"></span><span class="pill">Shorts</span></a><a class="cat" href="#" data-demo><span class="ci"><img src="img/c3.webp" alt="" loading="lazy"></span><span class="pill">Calzas</span></a><a class="cat" href="#" data-demo><span class="ci"><img src="img/p/nuevo2_0.webp" alt="" loading="lazy"></span><span class="pill">Outfits | Sets</span></a><a class="cat" href="#" data-demo><span class="ci"><img src="img/p/nuevo4_0.webp" alt="" loading="lazy"></span><span class="pill">New In</span></a><a class="cat" href="#" data-demo><span class="ci"><img src="img/u2c.webp" alt="" loading="lazy"></span><span class="pill">Temporada invierno</span></a></div></div></section>
+<!-- 4 HEALTH EN MOVIMIENTO -->
+<section class="mov" style="padding-top:8px"><div class="w tit"><h2>Health en movimiento</h2><a class="vt" href="#" data-demo>@healthchr_fittnes →</a></div>
+<div class="rail" id="rail"><button class="reel" data-v="vid/n1.mp4" aria-label="Ver video"><video src="vid/n1.mp4" poster="vid/n1.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button><button class="reel" data-v="vid/n5.mp4" aria-label="Ver video"><video src="vid/n5.mp4" poster="vid/n5.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button><button class="reel" data-v="vid/n3.mp4" aria-label="Ver video"><video src="vid/n3.mp4" poster="vid/n3.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button><button class="reel" data-v="vid/n6.mp4" aria-label="Ver video"><video src="vid/n6.mp4" poster="vid/n6.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button><button class="reel" data-v="vid/n2.mp4" aria-label="Ver video"><video src="vid/n2.mp4" poster="vid/n2.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button><button class="reel" data-v="vid/n4.mp4" aria-label="Ver video"><video src="vid/n4.mp4" poster="vid/n4.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button><button class="reel" data-v="vid/n1.mp4" aria-label="Ver video"><video src="vid/n1.mp4" poster="vid/n1.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button><button class="reel" data-v="vid/n5.mp4" aria-label="Ver video"><video src="vid/n5.mp4" poster="vid/n5.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button><button class="reel" data-v="vid/n3.mp4" aria-label="Ver video"><video src="vid/n3.mp4" poster="vid/n3.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button><button class="reel" data-v="vid/n6.mp4" aria-label="Ver video"><video src="vid/n6.mp4" poster="vid/n6.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button><button class="reel" data-v="vid/n2.mp4" aria-label="Ver video"><video src="vid/n2.mp4" poster="vid/n2.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button><button class="reel" data-v="vid/n4.mp4" aria-label="Ver video"><video src="vid/n4.mp4" poster="vid/n4.jpg" muted loop playsinline preload="none"></video><span class="play">▶</span></button></div></section>
 
-<!-- 5 COMPRÁ POR COLOR -->
-<section style="padding-top:0"><div class="w"><div class="tit c"><h2>Comprá por color</h2></div><div class="cols"><a class="col" href="#" data-demo><i style="background:#141414"></i><span>Negro</span></a><a class="col" href="#" data-demo><i style="background:#FFFFFF"></i><span>Blanco</span></a><a class="col" href="#" data-demo><i style="background:#7A1424"></i><span>Cherry</span></a><a class="col" href="#" data-demo><i style="background:#3B1838"></i><span>Purple dark</span></a><a class="col" href="#" data-demo><i style="background:#4A2C22"></i><span>Chocolate</span></a><a class="col" href="#" data-demo><i style="background:#D9C6AE"></i><span>Beige</span></a><a class="col" href="#" data-demo><i style="background:#A7A7A7"></i><span>Gris</span></a><a class="col" href="#" data-demo><i style="background:#5E6B3A"></i><span>Verde</span></a><a class="col" href="#" data-demo><i style="background:#23408E"></i><span>Azul</span></a><a class="col" href="#" data-demo><i style="background:#E5A9B8"></i><span>Rosa</span></a></div></div></section>
-
-<!-- 6 LO NUEVO (antes «Los más elegidos») -->
+<!-- 5 LO NUEVO (carrusel) -->
 <section id="nuevo" style="padding-top:16px"><div class="w"><div class="tit"><h2>Lo nuevo que ingresó</h2><a class="vt" href="#" data-demo>Ver todo →</a></div>
-<div class="grid"><article class="card"><a class="ph" href="#" data-demo>
+<div class="car"><div class="grid" id="nv"><article class="card"><a class="ph" href="#" data-demo>
 <span class="tag">Nuevo</span><img class="a" src="img/p/nuevo0_0.webp" alt="Top Impulse | Cherry" loading="lazy"><img class="b" src="img/p/nuevo0_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Top Impulse | Cherry</h3><div class="sw"><i style="background:#7A1424" title="Cherry"></i></div>
+<div class="info"><h3>Top Impulse | Cherry</h3><div class="sw"></div>
 <p class="lista">Precio de lista $42.500</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$31.875</strong></div>
 <p class="cuo">3 cuotas sin interés de $14.167</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
 <span class="tag">Nuevo</span><img class="a" src="img/p/nuevo1_0.webp" alt="Short | Cherry" loading="lazy"><img class="b" src="img/p/nuevo1_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Short | Cherry</h3><div class="sw"><i style="background:#7A1424" title="Cherry"></i></div>
+<div class="info"><h3>Short | Cherry</h3><div class="sw"></div>
 <p class="lista">Precio de lista $42.500</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$31.875</strong></div>
 <p class="cuo">3 cuotas sin interés de $14.167</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
 <span class="tag">Nuevo</span><img class="a" src="img/p/nuevo2_0.webp" alt="Set Impulse | Cherry" loading="lazy"><img class="b" src="img/p/nuevo2_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Set Impulse | Cherry</h3><div class="sw"><i style="background:#7A1424" title="Cherry"></i></div>
+<div class="info"><h3>Set Impulse | Cherry</h3><div class="sw"></div>
 <p class="lista">Precio de lista $75.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$56.250</strong></div>
 <p class="cuo">3 cuotas sin interés de $25.000</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
 <span class="tag">Nuevo</span><img class="a" src="img/p/nuevo3_0.webp" alt="Set Impulse | Purple dark" loading="lazy"><img class="b" src="img/p/nuevo3_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Set Impulse | Purple dark</h3><div class="sw"><i style="background:#3B1838" title="Purple Dark"></i></div>
+<div class="info"><h3>Set Impulse | Purple dark</h3><div class="sw"></div>
 <p class="lista">Precio de lista $75.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$56.250</strong></div>
 <p class="cuo">3 cuotas sin interés de $25.000</p>
-<a class="ver" href="#" data-demo>Ver producto</a></div></article></div></div></section>
+<a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
+<span class="tag">Nuevo</span><img class="a" src="img/p/nuevo4_0.webp" alt="Top Impulse | Purple dark" loading="lazy"><img class="b" src="img/p/nuevo4_1.webp" alt="" loading="lazy"></a>
+<div class="info"><h3>Top Impulse | Purple dark</h3><div class="sw"></div>
+<p class="lista">Precio de lista $42.500</p>
+<div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$31.875</strong></div>
+<p class="cuo">3 cuotas sin interés de $14.167</p>
+<a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
+<span class="tag">Nuevo</span><img class="a" src="img/p/nuevo5_0.webp" alt="Short | Purple dark" loading="lazy"><img class="b" src="img/p/nuevo5_1.webp" alt="" loading="lazy"></a>
+<div class="info"><h3>Short | Purple dark</h3><div class="sw"></div>
+<p class="lista">Precio de lista $42.500</p>
+<div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$31.875</strong></div>
+<p class="cuo">3 cuotas sin interés de $14.167</p>
+<a class="ver" href="#" data-demo>Ver producto</a></div></article></div>
+<button class="flecha fi" data-c="-1" aria-label="Anterior">←</button><button class="flecha fd" data-c="1" aria-label="Siguiente">→</button></div></div></section>
 
 <!-- 7 PROMOCIONES (banners uno debajo del otro) -->
 <section style="padding-top:8px"><div class="w"><div class="tit"><div><span class="kick">Para regalar</span><h2>Promociones</h2></div></div>
@@ -265,13 +277,13 @@ footer li{list-style:none;margin-bottom:8px}
 <section style="padding-top:8px"><div class="w"><div class="tit"><h2>Llevate el set</h2><a class="vt" href="#" data-demo>Ver todos →</a></div>
 <div class="grid"><article class="card"><a class="ph" href="#" data-demo>
 <span class="tag">Llevá más, pagá menos</span><img class="a" src="img/p/sets0_0.webp" alt="Set Impulse | Purple dark" loading="lazy"><img class="b" src="img/p/sets0_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Set Impulse | Purple dark</h3><div class="sw"><i style="background:#3B1838" title="Purple Dark"></i></div>
+<div class="info"><h3>Set Impulse | Purple dark</h3><div class="sw"></div>
 <p class="lista">Precio de lista $75.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$56.250</strong></div>
 <p class="cuo">3 cuotas sin interés de $25.000</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
 <span class="tag">Llevá más, pagá menos</span><img class="a" src="img/p/sets1_0.webp" alt="Set Impulse | Cherry" loading="lazy"><img class="b" src="img/p/sets1_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Set Impulse | Cherry</h3><div class="sw"><i style="background:#7A1424" title="Cherry"></i></div>
+<div class="info"><h3>Set Impulse | Cherry</h3><div class="sw"></div>
 <p class="lista">Precio de lista $75.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$56.250</strong></div>
 <p class="cuo">3 cuotas sin interés de $25.000</p>
@@ -289,7 +301,7 @@ footer li{list-style:none;margin-bottom:8px}
 <p class="cuo">3 cuotas sin interés de $25.000</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
 <span class="tag">Llevá más, pagá menos</span><img class="a" src="img/p/sets4_0.webp" alt="Set Halter | Chocolate" loading="lazy"><img class="b" src="img/p/sets4_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Set Halter | Chocolate</h3><div class="sw"><i style="background:#4A2C22" title="Chocolate"></i></div>
+<div class="info"><h3>Set Halter | Chocolate</h3><div class="sw"></div>
 <p class="lista">Precio de lista $85.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$63.750</strong></div>
 <p class="cuo">3 cuotas sin interés de $28.333</p>
@@ -402,7 +414,8 @@ var vis=document.getElementById('vis'),vv=vis.querySelector('video');
 document.querySelectorAll('.reel').forEach(function(r){r.onclick=function(){vv.src=r.dataset.v;vis.classList.add('on');vv.play()}});
 function cerrar(){vis.classList.remove('on');vv.pause()}vis.querySelector('button').onclick=cerrar;vis.onclick=function(e){if(e.target==vis)cerrar()};
 document.addEventListener('keydown',function(e){if(e.key=='Escape')cerrar()});
-var of=document.getElementById('of');document.querySelectorAll('.car .flecha').forEach(function(b){b.onclick=function(){of.scrollBy({left:of.clientWidth*b.dataset.c,behavior:'smooth'})}});
+document.querySelectorAll('.car .flecha').forEach(function(b){b.onclick=function(){var g=b.parentNode.querySelector('.grid');g.scrollBy({left:g.clientWidth*b.dataset.c,behavior:'smooth'})}});
+var hv=document.querySelector('.hv'),cel=innerWidth<768;hv.poster=cel?hv.dataset.celp:hv.dataset.pcp;hv.src=cel?hv.dataset.cel:hv.dataset.pc;var io2=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?hv.play().catch(function(){}):hv.pause()})},{threshold:.3});io2.observe(hv);
 var to=document.getElementById('toast'),tt;document.querySelectorAll('[data-demo]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();to.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){to.classList.remove('on')},1800)})});
 })();
 </script></body></html>
