@@ -85,22 +85,23 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .col i{width:52px;height:52px;border-radius:50%;border:1px solid #DDD;transition:transform .2s}
 .col:hover i{transform:scale(1.08)}
 /* tarjetas */
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 18px}
-.card{display:flex;flex-direction:column}
-.ph{position:relative;display:block;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:#F3F1F1}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 16px}
+/* tarjeta = copia de Minerva (pmv), en verde */
+.card{display:flex;flex-direction:column;padding-bottom:12px}
+.ph{position:relative;display:block;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#F4F3F2}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
 .ph .b{opacity:0}.ph:hover .b{opacity:1}
-.tag{position:absolute;top:10px;left:10px;z-index:2;background:var(--b);color:#fff;font:700 12px Montserrat,sans-serif;letter-spacing:.02em;padding:5px 10px;border-radius:999px;white-space:nowrap}
-.info{display:flex;flex-direction:column;flex:1;padding-top:12px}
-.info h3{font:600 13px/1.3 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.02em;min-height:34px}
-.sw{display:flex;gap:6px;margin:6px 0 2px;min-height:16px}
-.sw i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
-.lista{font-size:12px;color:var(--g);margin:6px 0 8px}
-.tr{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--vf);border-radius:6px;padding:5px 9px}
-.tr span{font-size:12px;line-height:1.1;color:var(--v)}.tr span b{display:block;font:700 12px Montserrat,sans-serif;letter-spacing:.02em}
-.tr strong{font:700 17px Montserrat,sans-serif;color:var(--v);white-space:nowrap}
-.cuo{font-size:12px;color:var(--g);margin:6px 0 12px}
-.ver{margin-top:auto;height:44px;display:grid;place-items:center;border:1px solid var(--n);border-radius:999px;font:700 12px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;transition:.2s}
+.tag{position:absolute;top:10px;left:10px;z-index:2;background:rgba(255,255,255,.92);color:var(--b);font:600 10px/1 Montserrat,sans-serif;letter-spacing:1.2px;padding:5px 10px 5px 8px;border-radius:20px;text-transform:uppercase;white-space:nowrap}
+.info{display:flex;flex-direction:column;flex:1;padding:12px 4px 0}
+.info h3{font:500 13px/1.35 Inter,sans-serif;letter-spacing:.26px;text-transform:uppercase;opacity:.8;margin-bottom:6px}
+.sw{position:absolute;left:10px;bottom:10px;z-index:2;display:flex;gap:5px;background:rgba(255,255,255,.92);padding:5px 7px;border-radius:20px}.sw:empty{display:none}
+.sw i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.lista{font:500 13px/1 Inter,sans-serif;color:#6E6466;margin:2px 0 16px}
+.tr{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#E6F3EA;border-radius:8px;padding:8px 10px;margin-top:8px}
+.tr span{font:500 10.5px/1.25 Inter,sans-serif;color:#6E6466}.tr span b{display:block;font:600 9.5px/1.2 Montserrat,sans-serif;letter-spacing:.95px;text-transform:uppercase;color:var(--v)}
+.tr strong{font:700 19px/1 Montserrat,sans-serif;letter-spacing:-.19px;color:var(--v);white-space:nowrap}
+.cuo{font:400 12px/1.3 Inter,sans-serif;color:#6E6466;margin-top:4px}
+.ver{margin-top:12px;height:40px;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px var(--n);border-radius:999px;font:600 11.5px/1 Montserrat,sans-serif;letter-spacing:1.15px;text-transform:uppercase;transition:.2s}
 .ver:hover{background:var(--n);color:#fff}
 /* promos apiladas */
 .promos{display:flex;flex-direction:column;gap:16px}
@@ -130,7 +131,7 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .car{position:relative}
 .car .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .car .grid::-webkit-scrollbar{display:none}
-.car .card{flex:0 0 calc((100% - 54px)/4);scroll-snap-align:start}
+.car .grid{gap:16px}.car .card{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start}
 .car .flecha{top:38%;border:1px solid var(--l);background:#fff}
 .car .fi{left:-22px}.car .fd{right:-22px}
 /* faq + pie */
@@ -181,19 +182,20 @@ footer li{list-style:none;margin-bottom:8px}
  .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0}
  .cn{font-size:12px}
  .cols{gap:16px 10px}.col{width:60px}.col i{width:44px;height:44px}
- .grid{grid-template-columns:repeat(2,1fr);gap:22px 12px}
- .info h3{font-size:12px}
- .tr{flex-direction:column;align-items:flex-start;gap:0;padding:5px 8px}.tr span b{display:none}
- .tr strong{font-size:15px;line-height:1.2}
- .ver{height:44px}
- .car .card{flex-basis:46%}
+ .grid{grid-template-columns:repeat(2,1fr);gap:22px 10px}
+ .info h3{font-size:11.5px}.lista{font-size:11.5px}
+ .tr{padding:7px 8px}.tr span{font-size:9.5px;max-width:78px}.tr span b{font-size:8.5px;letter-spacing:.85px}
+ .tr strong{font-size:15.5px}
+ .cuo{font-size:11px}.ver{height:36px;font-size:10.5px;letter-spacing:1.05px}
+ .tag{letter-spacing:.2px;padding:5px 8px;max-width:calc(100% - 16px);left:8px;top:8px}
+ .car .grid{gap:10px}.car .card{flex-basis:calc((100% - 10px)/2)}
  .promo img{aspect-ratio:4/5}
  .somos .w{grid-template-columns:1fr;gap:28px}.somos .fo{order:-1;aspect-ratio:4/5}
  .op{width:260px}
  .ft{grid-template-columns:1fr;gap:28px}
  .tit{margin-bottom:18px}
 }
-@media (max-width:359px){.bar .sm{display:none}}
+@media (max-width:359px){.bar .sm{display:none}.tag{white-space:normal;line-height:1.2}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="bar">25% OFF <span class="lg">PAGANDO CON </span>TRANSFERENCIA · 3 CUOTAS<span class="sm"> SIN INTERÉS</span></div>
@@ -231,38 +233,38 @@ footer li{list-style:none;margin-bottom:8px}
 <!-- 5 LO NUEVO (carrusel) -->
 <section id="nuevo" style="padding-top:16px"><div class="w"><div class="tit"><h2>Lo nuevo que ingresó</h2><a class="vt" href="#" data-demo>Ver todo →</a></div>
 <div class="car"><div class="grid" id="nv"><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Nuevo</span><img class="a" src="img/p/nuevo0_0.webp" alt="Top Impulse | Cherry" loading="lazy"><img class="b" src="img/p/nuevo0_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Top Impulse | Cherry</h3><div class="sw"></div>
+<span class="tag">Nuevo</span><img class="a" src="img/p/nuevo0_0.webp" alt="Top Impulse | Cherry" loading="lazy"><img class="b" src="img/p/nuevo0_1.webp" alt="" loading="lazy"><span class="sw"></span></a>
+<div class="info"><h3>Top Impulse | Cherry</h3>
 <p class="lista">Precio de lista $42.500</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$31.875</strong></div>
 <p class="cuo">3 cuotas sin interés de $14.167</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Nuevo</span><img class="a" src="img/p/nuevo1_0.webp" alt="Short | Cherry" loading="lazy"><img class="b" src="img/p/nuevo1_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Short | Cherry</h3><div class="sw"></div>
+<span class="tag">Nuevo</span><img class="a" src="img/p/nuevo1_0.webp" alt="Short | Cherry" loading="lazy"><img class="b" src="img/p/nuevo1_1.webp" alt="" loading="lazy"><span class="sw"></span></a>
+<div class="info"><h3>Short | Cherry</h3>
 <p class="lista">Precio de lista $42.500</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$31.875</strong></div>
 <p class="cuo">3 cuotas sin interés de $14.167</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Nuevo</span><img class="a" src="img/p/nuevo2_0.webp" alt="Set Impulse | Cherry" loading="lazy"><img class="b" src="img/p/nuevo2_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Set Impulse | Cherry</h3><div class="sw"></div>
+<span class="tag">Nuevo</span><img class="a" src="img/p/nuevo2_0.webp" alt="Set Impulse | Cherry" loading="lazy"><img class="b" src="img/p/nuevo2_1.webp" alt="" loading="lazy"><span class="sw"></span></a>
+<div class="info"><h3>Set Impulse | Cherry</h3>
 <p class="lista">Precio de lista $75.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$56.250</strong></div>
 <p class="cuo">3 cuotas sin interés de $25.000</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Nuevo</span><img class="a" src="img/p/nuevo3_0.webp" alt="Set Impulse | Purple dark" loading="lazy"><img class="b" src="img/p/nuevo3_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Set Impulse | Purple dark</h3><div class="sw"></div>
+<span class="tag">Nuevo</span><img class="a" src="img/p/nuevo3_0.webp" alt="Set Impulse | Purple dark" loading="lazy"><img class="b" src="img/p/nuevo3_1.webp" alt="" loading="lazy"><span class="sw"></span></a>
+<div class="info"><h3>Set Impulse | Purple dark</h3>
 <p class="lista">Precio de lista $75.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$56.250</strong></div>
 <p class="cuo">3 cuotas sin interés de $25.000</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Nuevo</span><img class="a" src="img/p/nuevo4_0.webp" alt="Top Impulse | Purple dark" loading="lazy"><img class="b" src="img/p/nuevo4_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Top Impulse | Purple dark</h3><div class="sw"></div>
+<span class="tag">Nuevo</span><img class="a" src="img/p/nuevo4_0.webp" alt="Top Impulse | Purple dark" loading="lazy"><img class="b" src="img/p/nuevo4_1.webp" alt="" loading="lazy"><span class="sw"></span></a>
+<div class="info"><h3>Top Impulse | Purple dark</h3>
 <p class="lista">Precio de lista $42.500</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$31.875</strong></div>
 <p class="cuo">3 cuotas sin interés de $14.167</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Nuevo</span><img class="a" src="img/p/nuevo5_0.webp" alt="Short | Purple dark" loading="lazy"><img class="b" src="img/p/nuevo5_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Short | Purple dark</h3><div class="sw"></div>
+<span class="tag">Nuevo</span><img class="a" src="img/p/nuevo5_0.webp" alt="Short | Purple dark" loading="lazy"><img class="b" src="img/p/nuevo5_1.webp" alt="" loading="lazy"><span class="sw"></span></a>
+<div class="info"><h3>Short | Purple dark</h3>
 <p class="lista">Precio de lista $42.500</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$31.875</strong></div>
 <p class="cuo">3 cuotas sin interés de $14.167</p>
@@ -276,50 +278,50 @@ footer li{list-style:none;margin-bottom:8px}
 <!-- 8 LLEVATE EL SET -->
 <section style="padding-top:8px"><div class="w"><div class="tit"><h2>Llevate el set</h2><a class="vt" href="#" data-demo>Ver todos →</a></div>
 <div class="grid"><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Llevá más, pagá menos</span><img class="a" src="img/p/sets0_0.webp" alt="Set Impulse | Purple dark" loading="lazy"><img class="b" src="img/p/sets0_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Set Impulse | Purple dark</h3><div class="sw"></div>
+<span class="tag">Llevá más, pagá menos</span><img class="a" src="img/p/sets0_0.webp" alt="Set Impulse | Purple dark" loading="lazy"><img class="b" src="img/p/sets0_1.webp" alt="" loading="lazy"><span class="sw"></span></a>
+<div class="info"><h3>Set Impulse | Purple dark</h3>
 <p class="lista">Precio de lista $75.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$56.250</strong></div>
 <p class="cuo">3 cuotas sin interés de $25.000</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Llevá más, pagá menos</span><img class="a" src="img/p/sets1_0.webp" alt="Set Impulse | Cherry" loading="lazy"><img class="b" src="img/p/sets1_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Set Impulse | Cherry</h3><div class="sw"></div>
+<span class="tag">Llevá más, pagá menos</span><img class="a" src="img/p/sets1_0.webp" alt="Set Impulse | Cherry" loading="lazy"><img class="b" src="img/p/sets1_1.webp" alt="" loading="lazy"><span class="sw"></span></a>
+<div class="info"><h3>Set Impulse | Cherry</h3>
 <p class="lista">Precio de lista $75.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$56.250</strong></div>
 <p class="cuo">3 cuotas sin interés de $25.000</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Llevá más, pagá menos</span><img class="a" src="img/p/sets2_0.webp" alt="Set Miller" loading="lazy"><img class="b" src="img/p/sets2_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Set Miller</h3><div class="sw"></div>
+<span class="tag">Llevá más, pagá menos</span><img class="a" src="img/p/sets2_0.webp" alt="Set Miller" loading="lazy"><img class="b" src="img/p/sets2_1.webp" alt="" loading="lazy"><span class="sw"></span></a>
+<div class="info"><h3>Set Miller</h3>
 <p class="lista">Precio de lista $75.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$56.250</strong></div>
 <p class="cuo">3 cuotas sin interés de $25.000</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Llevá más, pagá menos</span><img class="a" src="img/p/sets3_0.webp" alt="Set Eve" loading="lazy"><img class="b" src="img/p/sets3_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Set Eve</h3><div class="sw"><i style="background:#E5A9B8" title="Rosa"></i><i style="background:#6B4A3A" title="Marrón"></i></div>
+<span class="tag">Llevá más, pagá menos</span><img class="a" src="img/p/sets3_0.webp" alt="Set Eve" loading="lazy"><img class="b" src="img/p/sets3_1.webp" alt="" loading="lazy"><span class="sw"><i style="background:#E5A9B8" title="Rosa"></i><i style="background:#6B4A3A" title="Marrón"></i></span></a>
+<div class="info"><h3>Set Eve</h3>
 <p class="lista">Precio de lista $75.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$56.250</strong></div>
 <p class="cuo">3 cuotas sin interés de $25.000</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Llevá más, pagá menos</span><img class="a" src="img/p/sets4_0.webp" alt="Set Halter | Chocolate" loading="lazy"><img class="b" src="img/p/sets4_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Set Halter | Chocolate</h3><div class="sw"></div>
+<span class="tag">Llevá más, pagá menos</span><img class="a" src="img/p/sets4_0.webp" alt="Set Halter | Chocolate" loading="lazy"><img class="b" src="img/p/sets4_1.webp" alt="" loading="lazy"><span class="sw"></span></a>
+<div class="info"><h3>Set Halter | Chocolate</h3>
 <p class="lista">Precio de lista $85.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$63.750</strong></div>
 <p class="cuo">3 cuotas sin interés de $28.333</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Llevá más, pagá menos</span><img class="a" src="img/p/sets5_0.webp" alt="Vestido catsuit" loading="lazy"><img class="b" src="img/p/sets5_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Vestido catsuit</h3><div class="sw"><i style="background:#141414" title="Negro"></i><i style="background:#D9C6AE" title="Beige"></i></div>
+<span class="tag">Llevá más, pagá menos</span><img class="a" src="img/p/sets5_0.webp" alt="Vestido catsuit" loading="lazy"><img class="b" src="img/p/sets5_1.webp" alt="" loading="lazy"><span class="sw"><i style="background:#141414" title="Negro"></i><i style="background:#D9C6AE" title="Beige"></i></span></a>
+<div class="info"><h3>Vestido catsuit</h3>
 <p class="lista">Precio de lista $86.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$64.500</strong></div>
 <p class="cuo">3 cuotas sin interés de $28.667</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Llevá más, pagá menos</span><img class="a" src="img/p/sets6_0.webp" alt="Set Duo" loading="lazy"><img class="b" src="img/p/sets6_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Set Duo</h3><div class="sw"><i style="background:#D9C6AE" title="Beige"></i><i style="background:#5E6B3A" title="Verde"></i></div>
+<span class="tag">Llevá más, pagá menos</span><img class="a" src="img/p/sets6_0.webp" alt="Set Duo" loading="lazy"><img class="b" src="img/p/sets6_1.webp" alt="" loading="lazy"><span class="sw"><i style="background:#D9C6AE" title="Beige"></i><i style="background:#5E6B3A" title="Verde"></i></span></a>
+<div class="info"><h3>Set Duo</h3>
 <p class="lista">Precio de lista $100.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$75.000</strong></div>
 <p class="cuo">3 cuotas sin interés de $33.333</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Llevá más, pagá menos</span><img class="a" src="img/p/sets7_0.webp" alt="Conjunto largo / Top recto" loading="lazy"><img class="b" src="img/p/sets7_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Conjunto largo / Top recto</h3><div class="sw"><i style="background:#C9CBCF" title="Plata"></i><i style="background:#23408E" title="Azul"></i></div>
+<span class="tag">Llevá más, pagá menos</span><img class="a" src="img/p/sets7_0.webp" alt="Conjunto largo / Top recto" loading="lazy"><img class="b" src="img/p/sets7_1.webp" alt="" loading="lazy"><span class="sw"><i style="background:#C9CBCF" title="Plata"></i><i style="background:#23408E" title="Azul"></i></span></a>
+<div class="info"><h3>Conjunto largo / Top recto</h3>
 <p class="lista">Precio de lista $40.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$30.000</strong></div>
 <p class="cuo">3 cuotas sin interés de $13.333</p>
@@ -339,50 +341,50 @@ footer li{list-style:none;margin-bottom:8px}
 <!-- 11 OFERTAS (lugar de «Recién llegados») -->
 <section><div class="w"><div class="tit"><h2>Ofertas</h2><a class="vt" href="#" data-demo>Ver todas →</a></div>
 <div class="car"><div class="grid" id="of"><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Llevá 2 y pagá 1</span><img class="a" src="img/p/ofertas0_0.webp" alt="Top básico recto" loading="lazy"><img class="b" src="img/p/ofertas0_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Top básico recto</h3><div class="sw"><i style="background:#D9C24A" title="Amarillo"></i><i style="background:#A7A7A7" title="Gris"></i></div>
+<span class="tag">Llevá 2 y pagá 1</span><img class="a" src="img/p/ofertas0_0.webp" alt="Top básico recto" loading="lazy"><img class="b" src="img/p/ofertas0_1.webp" alt="" loading="lazy"><span class="sw"><i style="background:#D9C24A" title="Amarillo"></i><i style="background:#A7A7A7" title="Gris"></i></span></a>
+<div class="info"><h3>Top básico recto</h3>
 <p class="lista">Precio de lista $20.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$15.000</strong></div>
 <p class="cuo">3 cuotas sin interés de $6.667</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Llevá 2 y pagá 1</span><img class="a" src="img/p/ofertas1_0.webp" alt="Top básico recto" loading="lazy"><img class="b" src="img/p/ofertas1_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Top básico recto</h3><div class="sw"><i style="background:#5E6B3A" title="Verde"></i><i style="background:#2E3B2A" title="Beetle Dark"></i></div>
+<span class="tag">Llevá 2 y pagá 1</span><img class="a" src="img/p/ofertas1_0.webp" alt="Top básico recto" loading="lazy"><img class="b" src="img/p/ofertas1_1.webp" alt="" loading="lazy"><span class="sw"><i style="background:#5E6B3A" title="Verde"></i><i style="background:#2E3B2A" title="Beetle Dark"></i></span></a>
+<div class="info"><h3>Top básico recto</h3>
 <p class="lista">Precio de lista $20.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$15.000</strong></div>
 <p class="cuo">3 cuotas sin interés de $6.667</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Llevá 2 y pagá 1</span><img class="a" src="img/p/ofertas4_0.webp" alt="Top recto/medio crema" loading="lazy"><img class="b" src="img/p/ofertas4_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Top recto/medio crema</h3><div class="sw"><i style="background:#23408E" title="Azul"></i><i style="background:#6B4A3A" title="Marrón"></i><i style="background:#A7A7A7" title="Gris"></i></div>
+<span class="tag">Llevá 2 y pagá 1</span><img class="a" src="img/p/ofertas4_0.webp" alt="Top recto/medio crema" loading="lazy"><img class="b" src="img/p/ofertas4_1.webp" alt="" loading="lazy"><span class="sw"><i style="background:#23408E" title="Azul"></i><i style="background:#6B4A3A" title="Marrón"></i><i style="background:#A7A7A7" title="Gris"></i></span></a>
+<div class="info"><h3>Top recto/medio crema</h3>
 <p class="lista">Precio de lista $20.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$15.000</strong></div>
 <p class="cuo">3 cuotas sin interés de $6.667</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Llevá 2 y pagá 1</span><img class="a" src="img/p/ofertas5_0.webp" alt="Top musculosa" loading="lazy"><img class="b" src="img/p/ofertas5_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Top musculosa</h3><div class="sw"><i style="background:#141414" title="Negro"></i><i style="background:#6B4A3A" title="Marrón"></i><i style="background:#5E6B3A" title="Verde"></i></div>
+<span class="tag">Llevá 2 y pagá 1</span><img class="a" src="img/p/ofertas5_0.webp" alt="Top musculosa" loading="lazy"><img class="b" src="img/p/ofertas5_1.webp" alt="" loading="lazy"><span class="sw"><i style="background:#141414" title="Negro"></i><i style="background:#6B4A3A" title="Marrón"></i><i style="background:#5E6B3A" title="Verde"></i></span></a>
+<div class="info"><h3>Top musculosa</h3>
 <p class="lista">Precio de lista $25.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$18.750</strong></div>
 <p class="cuo">3 cuotas sin interés de $8.333</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Llevá 2 y pagá 1</span><img class="a" src="img/p/ofertas6_0.webp" alt="Top musculosa" loading="lazy"><img class="b" src="img/p/ofertas6_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Top musculosa</h3><div class="sw"><i style="background:#23408E" title="Azul"></i><i style="background:#C9CBCF" title="Plata"></i><i style="background:#6E1423" title="Bordó"></i></div>
+<span class="tag">Llevá 2 y pagá 1</span><img class="a" src="img/p/ofertas6_0.webp" alt="Top musculosa" loading="lazy"><img class="b" src="img/p/ofertas6_1.webp" alt="" loading="lazy"><span class="sw"><i style="background:#23408E" title="Azul"></i><i style="background:#C9CBCF" title="Plata"></i><i style="background:#6E1423" title="Bordó"></i></span></a>
+<div class="info"><h3>Top musculosa</h3>
 <p class="lista">Precio de lista $25.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$18.750</strong></div>
 <p class="cuo">3 cuotas sin interés de $8.333</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Llevá 2 y pagá 1</span><img class="a" src="img/p/ofertas7_0.webp" alt="Top recto" loading="lazy"><img class="b" src="img/p/ofertas7_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Top recto</h3><div class="sw"><i style="background:#6B6B3A" title="Oliva"></i><i style="background:#6B4A3A" title="Marrón"></i></div>
+<span class="tag">Llevá 2 y pagá 1</span><img class="a" src="img/p/ofertas7_0.webp" alt="Top recto" loading="lazy"><img class="b" src="img/p/ofertas7_1.webp" alt="" loading="lazy"><span class="sw"><i style="background:#6B6B3A" title="Oliva"></i><i style="background:#6B4A3A" title="Marrón"></i></span></a>
+<div class="info"><h3>Top recto</h3>
 <p class="lista">Precio de lista $20.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$15.000</strong></div>
 <p class="cuo">3 cuotas sin interés de $6.667</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Llevá 2 y pagá 1</span><img class="a" src="img/p/ofertas8_0.webp" alt="Top recto básico" loading="lazy"><img class="b" src="img/p/ofertas8_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Top recto básico</h3><div class="sw"><i style="background:#7A1424" title="Cherry"></i><i style="background:#23408E" title="Azul"></i><i style="background:#A7A7A7" title="Gris"></i></div>
+<span class="tag">Llevá 2 y pagá 1</span><img class="a" src="img/p/ofertas8_0.webp" alt="Top recto básico" loading="lazy"><img class="b" src="img/p/ofertas8_1.webp" alt="" loading="lazy"><span class="sw"><i style="background:#7A1424" title="Cherry"></i><i style="background:#23408E" title="Azul"></i><i style="background:#A7A7A7" title="Gris"></i></span></a>
+<div class="info"><h3>Top recto básico</h3>
 <p class="lista">Precio de lista $20.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$15.000</strong></div>
 <p class="cuo">3 cuotas sin interés de $6.667</p>
 <a class="ver" href="#" data-demo>Ver producto</a></div></article><article class="card"><a class="ph" href="#" data-demo>
-<span class="tag">Llevá 2 y pagá 1</span><img class="a" src="img/p/ofertas9_0.webp" alt="Top al hombro" loading="lazy"><img class="b" src="img/p/ofertas9_1.webp" alt="" loading="lazy"></a>
-<div class="info"><h3>Top al hombro</h3><div class="sw"><i style="background:#6B4A3A" title="Marrón"></i><i style="background:#D9C6AE" title="Beige"></i><i style="background:#E5A9B8" title="Rosa"></i></div>
+<span class="tag">Llevá 2 y pagá 1</span><img class="a" src="img/p/ofertas9_0.webp" alt="Top al hombro" loading="lazy"><img class="b" src="img/p/ofertas9_1.webp" alt="" loading="lazy"><span class="sw"><i style="background:#6B4A3A" title="Marrón"></i><i style="background:#D9C6AE" title="Beige"></i><i style="background:#E5A9B8" title="Rosa"></i></span></a>
+<div class="info"><h3>Top al hombro</h3>
 <p class="lista">Precio de lista $15.000</p>
 <div class="tr"><span><b>MEJOR PRECIO</b>con transferencia</span><strong>$11.250</strong></div>
 <p class="cuo">3 cuotas sin interés de $5.000</p>
